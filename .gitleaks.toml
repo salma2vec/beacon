@@ -20,3 +20,11 @@ condition = "AND"
 paths = ['''^examples/results/(edit-format-pilot/(qwen05|qwen15/interrupted)|grounded-edit-pilot/run)/protocol\.json$''']
 regexTarget = "secret"
 regexes = ['''^c88ff0b6a28376f1d84d17d0e81f43890149a9d3820e99e905838ab8e36311c4$''']
+
+# The same public source checksum in the source-budget experiment manifest.
+[[rules.allowlists]]
+description = "Exact public token-counter checksum in source-budget results"
+condition = "AND"
+paths = ['''^examples/results/source-budget-retrieval-v1\.json$''']
+regexTarget = "secret"
+regexes = ['''^c88ff0b6a28376f1d84d17d0e81f43890149a9d3820e99e905838ab8e36311c4$''']
