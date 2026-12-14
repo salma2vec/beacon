@@ -1,0 +1,20 @@
+{
+  "repository": "salma2vec/beacon",
+  "commit": "79cb2e39252ffb5b5a91f61d49915170f4627644",
+  "license": "MIT",
+  "files": {
+    "index.py": {
+      "sha256": "c815f18f7025f8a14719a0af1268b4bab1b8d09ff40a94520406094bd17c793a",
+      "source_path": "src/cegraph/index.py"
+    },
+    "parser.py": {
+      "sha256": "98d0f9723c5aa8c5113131d1d7080566cffa95378be22e13762e92bb26382f72",
+      "source_path": "src/cegraph/parser.py"
+    },
+    "edits.py": {
+      "sha256": "8fc267c260d45f7578ae826af29b6237296b3f81d201ef1274677b5d22aa603c",
+      "source_path": "src/cegraph/edits.py"
+    }
+  },
+  "scope": "Three immutable source files from the pre-extension repository; hand-authored retrieval questions, not historical issue resolutions."
+}

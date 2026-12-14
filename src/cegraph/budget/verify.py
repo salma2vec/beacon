@@ -23,6 +23,7 @@ def _reconstruct(instance, selected, counter):
             bucket.update(range(span.start, span.end+1))
             requested += span.end-span.start+1
     sources = {s.path: s for s in instance.sources}
+    source_lines = {path: source.lines for path, source in sources.items()}
     segments, blocks = [], []
     for path, positions in sorted(lines.items()):
         groups = []
@@ -33,7 +34,7 @@ def _reconstruct(instance, selected, counter):
                 groups.append([pos])
         for group in groups:
             start, end = group[0], group[-1]
-            text = "".join(sources[path].lines[i-1] for i in group)
+            text = "".join(source_lines[path][i-1] for i in group)
             segments.append({"path": path, "start": start, "end": end,
                              "source_sha256": sources[path].sha256, "text": text})
             blocks.append(f"# {path}:{start}-{end}\n{text}")
