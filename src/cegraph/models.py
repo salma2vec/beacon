@@ -108,6 +108,11 @@ class AssembledContext:
     def render(self) -> str:
         parts: list[str] = []
         render_format = self.metadata.get("render_format", "verbose_v1")
+        if render_format == "source_spans_v1":
+            return "\n\n".join(
+                f"# {chunk.metadata['path']}:{chunk.metadata['start']}-{chunk.metadata['end']}\n{chunk.text}"
+                for chunk in self.chunks
+            )
         for chunk in self.chunks:
             if render_format == "recoverable_v1":
                 # The node id already carries the exact repository path and symbol.

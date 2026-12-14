@@ -36,7 +36,10 @@ class Source:
 
     @property
     def lines(self):
-        return tuple(self.text.splitlines(keepends=True))
+        # Indexed Python files use normalized physical LF lines. Unicode line
+        # separators inside strings must not shift AST source coordinates.
+        parts = self.text.split("\n")
+        return tuple([part+"\n" for part in parts[:-1]] + ([parts[-1]] if parts[-1] else []))
 
     @property
     def sha256(self):

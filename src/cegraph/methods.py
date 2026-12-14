@@ -25,6 +25,8 @@ METHODS = [
     "target_file",
     "compact_bm25",
     "grounded_bm25",
+    "span_budgeted",
+    "span_exact",
 ]
 
 
@@ -157,6 +159,10 @@ def assemble_context(
     if method == "no_retrieval":
         context = AssembledContext(method=method, budget=budget, chunks=[], total_tokens=0)
         return MethodResult(method=method, assembled_context=context, selected_node_ids=[])
+
+    if method in {"span_budgeted", "span_exact"}:
+        from .budget.assembly import assemble_span_context
+        return assemble_span_context(graph, query, budget, exact=method == "span_exact")
 
     selected: list[CandidateScore]
     if method == "target_file":

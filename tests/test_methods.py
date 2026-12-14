@@ -34,6 +34,8 @@ def test_method_registry_is_complete() -> None:
         "target_file",
         "compact_bm25",
         "grounded_bm25",
+        "span_budgeted",
+        "span_exact",
     ]
 
 

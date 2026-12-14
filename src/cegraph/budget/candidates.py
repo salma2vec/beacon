@@ -19,6 +19,7 @@ def build_allocation(graph: CodebaseGraph, query: str, budget: int, *, max_candi
     if not paths:
         raise ValueError("Repository contains no indexed source")
     sources = tuple(Source(path, graph.source_for_file(path)) for path in paths)
+    source_map = {s.path: s for s in sources}
     features = {name: frozenset(tokenize(node.source)) & terms
                 for name, node in graph.nodes.items()}
     n = max(1, len(features))
@@ -30,6 +31,8 @@ def build_allocation(graph: CodebaseGraph, query: str, budget: int, *, max_candi
                   key=lambda name: (-sum(weight_map[f] for f in features[name]),
                                     graph.nodes[name].end_lineno-graph.nodes[name].lineno+1, name))
     candidates = tuple(Candidate(name,
-        (Span(graph.nodes[name].file_path, graph.nodes[name].lineno, graph.nodes[name].end_lineno),),
+        (Span(graph.nodes[name].file_path, graph.nodes[name].lineno,
+              len(source_map[graph.nodes[name].file_path].lines)
+              if graph.nodes[name].kind.value == "module" else graph.nodes[name].end_lineno),),
         features[name]) for name in rank[:max_candidates])
     return Allocation(sources, candidates, weights, budget)
